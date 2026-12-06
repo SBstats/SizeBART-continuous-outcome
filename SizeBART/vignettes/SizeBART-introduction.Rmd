@@ -1,0 +1,178 @@
+---
+title: "Introduction to SizeBART"
+author: "Saurabh Bhandari, Brian Chiu, Yuan Ji"
+date: "`r Sys.Date()`"
+output:
+  rmarkdown::html_vignette:
+    toc: true
+    fig_width: 7
+    fig_height: 5
+vignette: >
+  %\VignetteIndexEntry{Introduction to SizeBART}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.align = "center"
+)
+set.seed(2026)
+```
+
+## Overview
+
+`SizeBART` implements **Bayesian additive regression trees with an adaptive ensemble size**
+(Bhandari, Chiu, and Ji, 2026), an extension of BART in which each tree is augmented
+with a binary inclusion indicator $w_m \in \{0, 1\}$ governed by a Beta-Bernoulli
+spike-and-slab prior. The posterior over $(w_1, \ldots, w_{M_{\max}})$ provides a
+data-driven distribution over the **effective ensemble size**
+$M_{\mathrm{eff}} = \sum_m w_m$, eliminating the need to pre-specify the number of
+trees. The implementation wraps the `dbarts` package for the per-tree updates and
+adds the spike-and-slab logic in R.
+
+## A first example
+
+We simulate from the canonical Friedman 1 function with $n = 500$ and $\sigma = 1$:
+
+```{r friedman, eval = FALSE}
+library(SizeBART)
+
+set.seed(1)
+n <- 500
+p <- 10
+X <- matrix(runif(n * p), n, p)
+f0 <- function(X) {
+  10 * sin(pi * X[, 1] * X[, 2]) + 20 * (X[, 3] - 0.5)^2 +
+    10 * X[, 4] + 5 * X[, 5]
+}
+y <- f0(X) + rnorm(n)
+
+# Fit SizeBART with M_max = 200, default Beta(1, 1) prior on theta
+fit <- SizeBART(
+  x.train = X,
+  y.train = y,
+  M.max   = 200L,
+  n.iter  = 1000L,
+  n.burn  = 500L,
+  verbose = FALSE,
+  seed    = 42L
+)
+```
+
+The fit object is of class `"SizeBART"` and supports the standard S3 methods
+`print()`, `summary()`, `plot()`, `predict()`, and `extract()`.
+
+```{r summary, eval = FALSE}
+summary(fit)
+```
+
+`summary()` reports the posterior mean, standard deviation, and 95% credible
+interval for the effective number of trees $M_{\mathrm{eff}}$, the inclusion
+probability $\theta$, and the residual standard deviation $\sigma$.
+
+## Diagnostic plots
+
+```{r plot, eval = FALSE}
+plot(fit)
+```
+
+This produces three diagnostic panels:
+
+1. **Trace plot** of $M_{\mathrm{eff}}$ across post-burn-in iterations
+2. **Posterior histogram** of $M_{\mathrm{eff}}$
+3. **Marginal inclusion probabilities** $\Pr(w_m = 1 \mid Y)$ for each tree
+
+## Predictions on new data
+
+To obtain predictions on a held-out test set, supply `x.test` at fit time:
+
+```{r predict, eval = FALSE}
+X_test <- matrix(runif(200 * p), 200, p)
+fit2 <- SizeBART(X, y, x.test = X_test, M.max = 200L,
+               n.iter = 1000L, n.burn = 500L,
+               verbose = FALSE, seed = 42L)
+
+pred <- predict(fit2, X_test)     # X_test must be the x.test used in the fit
+str(pred)
+# pred$posterior_mean : posterior mean of f at each X_test row
+# pred$lower, $upper  : pointwise 95% credible interval bounds
+
+# To predict at covariate values not supplied at fit time, store the ensembles:
+fit3 <- SizeBART(X, y, M.max = 200L, n.iter = 1000L, n.burn = 500L,
+               verbose = FALSE, seed = 42L, store.trees = TRUE)
+pred3 <- predict(fit3, matrix(runif(50 * p), 50, p))
+```
+
+## Extracting posterior samples
+
+The `extract()` generic returns specific posterior quantities:
+
+```{r extract, eval = FALSE}
+M_eff_samples <- extract(fit, "M_eff")           # posterior of M_eff
+inclusion     <- extract(fit, "inclusion_prob")  # Pr(w_m = 1 | Y) per tree
+sigma2_post   <- extract(fit, "sigma2")
+```
+
+## Hyperparameter choices
+
+Default settings follow the manuscript:
+
+| Hyperparameter | Default | Comment |
+|----------------|---------|---------|
+| `M.max`        | 200     | Truncation level |
+| `a.theta, b.theta` | (1, 1) | Uniform prior on inclusion probability |
+| `alpha, beta`  | (0.95, 2) | Standard BART tree-depth prior |
+| `nu`           | 3       | Inverse-Gamma df for $\sigma^2$ |
+| `lambda`       | data-driven | Calibrated so the prior 90th percentile of $\sigma$ matches a simple linear regression's residual SD |
+| `sigma_mu2`    | data-driven | $(\mathrm{range}(y)/4)^2$, equivalent to $k = 2$ |
+
+The leaf prior variance is fixed at $\tau^2 = \sigma_\mu^2 / \bar{M}_{\mathrm{eff}}^{\mathrm{prior}}$,
+where $\bar{M}_{\mathrm{eff}}^{\mathrm{prior}} = M_{\max} \cdot a_\theta / (a_\theta + b_\theta)$
+is the prior expected number of active trees. This matches the fixed-$\tau^2$
+condition under which the posterior concentration result (Theorem 1) is
+established.
+
+## Sensitivity to the inclusion prior
+
+The most consequential hyperparameter is $(a_\theta, b_\theta)$, which controls
+the prior expected proportion of active trees. A diffuse prior $(1, 1)$ expects
+$M_{\max}/2$ active trees; a sparser prior $(1, 5)$ expects $M_{\max}/6$. Sparser
+priors produce stronger posterior sparsification.
+
+```{r sensitivity, eval = FALSE}
+# Compare two prior choices
+fit_diffuse <- SizeBART(X, y, M.max = 200L,
+                       a.theta = 1, b.theta = 1,
+                       n.iter = 500L, n.burn = 500L,
+                       verbose = FALSE, seed = 1L)
+fit_sparse  <- SizeBART(X, y, M.max = 200L,
+                       a.theta = 1, b.theta = 5,
+                       n.iter = 500L, n.burn = 500L,
+                       verbose = FALSE, seed = 1L)
+
+c(diffuse = mean(extract(fit_diffuse, "M_eff")),
+  sparse  = mean(extract(fit_sparse,  "M_eff")))
+```
+
+## Computational notes
+
+The implementation maintains $M_{\max}$ separate single-tree `dbartsSampler`
+instances and loops over them at each MCMC iteration. Runtime scales
+approximately linearly in both $n$ and $M_{\max}$. For typical settings
+($n \sim 1000$, $M_{\max} = 200$, 6000 iterations), a single fit takes about
+30 seconds on a modern laptop.
+
+For large simulation studies, the `simulations/` directory of the project
+repository provides scripts designed for SLURM array jobs on the University of
+Chicago Research Computing Center.
+
+## References
+
+Bhandari, S., Chiu, B., and Ji, Y. (2026). *Data-adaptive Weighted Bayesian
+Additive Regression Trees*. Manuscript.
+
+Chipman, H. A., George, E. I., and McCulloch, R. E. (2010). BART: Bayesian
+additive regression trees. *Annals of Applied Statistics*, 4(1), 266–298.

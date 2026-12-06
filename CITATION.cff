@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "SizeBART for adaptive ensemble size in Bayesian additive regression trees"
+message: "If you use this software, please cite the accompanying paper."
+authors:
+  - family-names: Bhandari
+    given-names: Saurabh
+    affiliation: "Department of Public Health Sciences, University of Chicago"
+    email: sbhandari52@uchicago.edu
+  - family-names: Chiu
+    given-names: Brian
+    affiliation: "Department of Public Health Sciences, University of Chicago"
+  - family-names: Ji
+    given-names: Yuan
+    affiliation: "Department of Public Health Sciences, University of Chicago"
+repository-code: "https://github.com/SBstats/SizeBART-continuous-outcome"
+license: GPL-3.0
+preferred-citation:
+  type: unpublished
+  title: "SizeBART for adaptive ensemble size in Bayesian additive regression trees"
+  authors:
+    - family-names: Bhandari
+      given-names: Saurabh
+    - family-names: Chiu
+      given-names: Brian
+    - family-names: Ji
+      given-names: Yuan
+  year: 2026
+  notes: "Manuscript in preparation"

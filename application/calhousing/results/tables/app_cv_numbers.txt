@@ -1,0 +1,15 @@
+[log_value] SizeBART vs BART-200: dRMSE +0.11% (SE 0.07, range -0.58..+0.63), dCRPS +0.02% (SE 0.07), time ratio 0.162 (range 0.146-0.182)
+[log_value] SizeBART: RMSE 0.2354, CRPS 0.1236, cover 0.9451, width 0.889, sec 28.483, M_eff 95.31 (fold range 74.4-126.8)
+[log_value] BART-200: RMSE 0.2351, CRPS 0.1235, cover 0.9456, width 0.891, sec 176.206, M_eff 200.00 (fold range 200.0-200.0)
+[log_value] BART-50 vs BART-200: dRMSE +1.60% (SE 0.07, range +0.93..+2.22), dCRPS +1.85% (SE 0.07), time ratio 0.252 (range 0.240-0.266)
+[log_value] BART-50: RMSE 0.2389, CRPS 0.1258, cover 0.9459, width 0.910, sec 44.455, M_eff 50.00 (fold range 50.0-50.0)
+[log_value] Linear regression vs BART-200: dRMSE +44.82% (SE 0.09, range +43.84..+45.41), dCRPS +51.10% (SE 0.09), time ratio 0.000 (range 0.000-0.001)
+[log_value] Linear regression: RMSE 0.3405, CRPS 0.1867, cover 0.9454, width 1.327, sec 0.071
+[log_value] SizeBART vs BART-200 (paired): dRMSE +0.11% (SE 0.07), lower RMSE in 5 of 20 repetitions; dCRPS +0.02% (SE 0.07); time ratio 0.162
+[log_value] SizeBART vs BART-50 (paired): dRMSE -1.47% (SE 0.08), lower RMSE in 20 of 20 repetitions; dCRPS -1.80% (SE 0.06); time ratio 0.641
+[log_value] SizeBART vs Linear regression (paired): dRMSE -30.87% (SE 0.04), lower RMSE in 20 of 20 repetitions; dCRPS -33.81% (SE 0.04); time ratio 413.227
+[log_value] SizeBART: cross-validated R^2 0.829 (var(y) 0.3239, SD(y) 0.5691)
+[log_value] BART-200: cross-validated R^2 0.829 (var(y) 0.3239, SD(y) 0.5691)
+[log_value] BART-50: cross-validated R^2 0.824 (var(y) 0.3239, SD(y) 0.5691)
+[log_value] Linear regression: cross-validated R^2 0.642 (var(y) 0.3239, SD(y) 0.5691)
+provenance: tsbart=0.6.0; tsbart_lib=4.4; dbarts=0.9.34; R=R version 4.4.3 (2025-02-28); cores=2; data_file=calhousing_analysis_data.rds; finished=2026-12-02 20:03:09

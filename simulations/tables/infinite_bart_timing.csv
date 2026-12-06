@@ -1,0 +1,13 @@
+"cell","method","elapsed","cpu","trees","package","machine","data_seed"
+"friedman_n1500_s1.0","TS",3.534,2.854,75.414,"0.6.0","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",95387320
+"friedman_n1500_s1.0","IBART_paper",793.239,788.633,91,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",95387320
+"friedman_n1500_s1.0","IBART_cal",601.313,598.885,60.044,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",95387320
+"friedman_n5000_s1.0","TS",6.481,6.441,108.504,"0.6.0","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1244418668
+"friedman_n5000_s1.0","IBART_paper",2604.264,2591.789,99.13,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1244418668
+"friedman_n5000_s1.0","IBART_cal",2202.618,2194.658,85.54,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1244418668
+"piecewise_n1500_snr10","TS",1.179,1.156,4.068,"0.6.0","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1587383632
+"piecewise_n1500_snr10","IBART_paper",811.122,808.279,91.026,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1587383632
+"piecewise_n1500_snr10","IBART_cal",378.274,376.915,21.658,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1587383632
+"additive_n1500_snr10","TS",1.926,1.915,35.89,"0.6.0","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1064243079
+"additive_n1500_snr10","IBART_paper",909.93,903.858,94,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1064243079
+"additive_n1500_snr10","IBART_cal",619.02,614.606,50.816,"ibart@22ef483","Intel(R) Core(TM) i5-1038NG7 CPU @ 2.00GHz | R version 4.5.1 (2025-06-13)",1064243079

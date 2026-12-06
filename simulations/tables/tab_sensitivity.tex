@@ -1,0 +1,39 @@
+\begin{table}[htbp]
+\centering
+\caption{Sensitivity on the Friedman design ($n=1500$, $\sigma=1$, 500 paired data sets; $M_{\max}=1000$: first 100). Trees: posterior mean count from a separate 1000 + 25000 sweep chain.}
+\label{Tab:Sensitivity}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllccc}
+\toprule
+Varied & $a_\theta$ & $b_\theta$ & $c$ & $M_{\max}$ & RMSE & Trees (long run) & Time (s) \\
+\midrule
+inclusion & 0.5 & 0.5 & 1 & 200 & 0.514 (0.001) & 80.3 & 4.27 \\
+inclusion & 0.5 & 1 & 1 & 200 & 0.514 (0.001) & 79.7 & 4.08 \\
+inclusion & 0.5 & 2 & 1 & 200 & 0.513 (0.001) & 78.5 & 3.95 \\
+inclusion & 0.5 & 5 & 1 & 200 & 0.516 (0.001) & 76.0 & 3.75 \\
+inclusion & 1 & 0.5 & 1 & 200 & 0.514 (0.001) & 81.0 & 4.42 \\
+inclusion & 1 & 1 & 1 & 200 & 0.514 (0.001) & 80.5 & 4.26 \\
+inclusion & 1 & 2 & 1 & 200 & 0.514 (0.001) & 79.3 & 4.07 \\
+inclusion & 1 & 5 & 1 & 200 & 0.515 (0.001) & 76.8 & 3.82 \\
+inclusion & 2 & 0.5 & 1 & 200 & 0.514 (0.001) & 82.1 & 4.55 \\
+inclusion & 2 & 1 & 1 & 200 & 0.514 (0.001) & 81.7 & 4.43 \\
+inclusion & 2 & 2 & 1 & 200 & 0.515 (0.001) & 80.8 & 4.23 \\
+inclusion & 2 & 5 & 1 & 200 & 0.514 (0.001) & 78.3 & 3.98 \\
+inclusion & 5 & 0.5 & 1 & 200 & 0.513 (0.001) & 86.3 & 4.80 \\
+inclusion & 5 & 1 & 1 & 200 & 0.512 (0.001) & 85.7 & 4.73 \\
+inclusion & 5 & 2 & 1 & 200 & 0.513 (0.001) & 84.4 & 4.58 \\
+inclusion & 5 & 5 & 1 & 200 & 0.513 (0.001) & 81.8 & 4.29 \\
+leaf & 1 & 5 & 0.25 & 200 & 0.480 (0.001) & 77.5 & 3.87 \\
+leaf & 1 & 5 & 1 & 200 & 0.515 (0.001) & 76.8 & 3.82 \\
+leaf & 1 & 5 & 4 & 200 & 0.548 (0.001) & 58.7 & 3.16 \\
+leaf & 1 & 5 & 16 & 200 & 0.578 (0.001) & 49.1 & 2.80 \\
+truncation & 1 & 5 & 1 & 50 & 0.543 (0.001) & 46.4 & 2.59 \\
+truncation & 1 & 5 & 1 & 100 & 0.519 (0.001) & 69.1 & 3.46 \\
+truncation & 1 & 5 & 1 & 200 & 0.515 (0.001) & 76.8 & 3.82 \\
+truncation & 1 & 5 & 1 & 500 & 0.515 (0.001) & 79.4 & 4.09 \\
+truncation & 1 & 5 & 1 & 1000 & 0.515 (0.003) & 81.3 & 4.65 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

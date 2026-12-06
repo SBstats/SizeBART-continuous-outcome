@@ -1,0 +1,12 @@
+friedman  x1  affected chains (RMSE > 1.10 x same-length pooled):  3 / 80 (3 data sets); by start: prior 100 2, prior 200 1 | default start (34 stumps): 0 / 20 | |dM|/sd of those: 0.7 0.31 0.19
+friedman      BART-200 seeds with RMSE > 1.10 x BART pooled: 23 / 80; max 1.214 | TS default-start chain RMSE / ref: mean 1.039, max 1.082
+friedman  x5  affected chains (RMSE > 1.10 x same-length pooled):  0 / 80 (0 data sets); by start:  | default start (34 stumps): 0 / 20 | |dM|/sd of those: 
+friedman  x20 affected chains (RMSE > 1.10 x same-length pooled):  0 / 80 (0 data sets); by start:  | default start (34 stumps): 0 / 20 | |dM|/sd of those: 
+piecewise x1  affected chains (RMSE > 1.10 x same-length pooled):  7 / 80 (7 data sets); by start: prior 100 1, stumps 1 4, stumps 34 2 | default start (34 stumps): 2 / 20 | |dM|/sd of those: 1.13 1.25 0.38 0.04 1.14 0.12 0.19
+piecewise     BART-200 seeds with RMSE > 1.10 x BART pooled: 0 / 80; max 1.064 | TS default-start chain RMSE / ref: mean 1.014, max 1.113
+piecewise x5  affected chains (RMSE > 1.10 x same-length pooled):  6 / 80 (6 data sets); by start: stumps 1 6 | default start (34 stumps): 0 / 20 | |dM|/sd of those: 0.35 0.07 0.01 0.14 0.23 0.17
+piecewise x20 affected chains (RMSE > 1.10 x same-length pooled): 11 / 80 (11 data sets); by start: prior 100 1, stumps 1 9, stumps 34 1 | default start (34 stumps): 1 / 20 | |dM|/sd of those: 0.2 0.52 0.53 0.21 0.18 0.21 0.12 0.24 0.2 0.01 0.02
+additive  x1  affected chains (RMSE > 1.10 x same-length pooled):  0 / 80 (0 data sets); by start:  | default start (34 stumps): 0 / 20 | |dM|/sd of those: 
+additive      BART-200 seeds with RMSE > 1.10 x BART pooled: 0 / 80; max 1.045 | TS default-start chain RMSE / ref: mean 1.001, max 1.061
+additive  x5  affected chains (RMSE > 1.10 x same-length pooled):  0 / 80 (0 data sets); by start:  | default start (34 stumps): 0 / 20 | |dM|/sd of those: 
+additive  x20 affected chains (RMSE > 1.10 x same-length pooled):  0 / 80 (0 data sets); by start:  | default start (34 stumps): 0 / 20 | |dM|/sd of those: 

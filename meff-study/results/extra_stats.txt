@@ -1,0 +1,154 @@
+===== friedman ( 20 data sets ) =====
+reference count (20x pooled), mean over data sets:
+   mean      sd     q05     q50     q95 P_empty 
+  75.18    9.10   61.20   74.60   91.15    0.00 
+[x1 single chains, n = 80] |mean count - ref| trees: median 3.94, q90 7.32, max 9.98 | |q95 - ref q95| trees median 4.0, max 13.0
+   f error vs ref (sd units): median 0.193, q90 0.229 | count-mean error (sd units): median 0.445, q90 0.845
+   single-chain RMSE / ref RMSE: mean 1.035 (0.003), max 1.117 | / BART-200 single: mean 0.946 (0.004), max 1.036 | lpd - BART lpd mean 0.014 (0.001)
+[x5 single chains, n = 80] |mean count - ref| trees: median 1.46, q90 4.01, max 5.33 | |q95 - ref q95| trees median 2.0, max 9.0
+   f error vs ref (sd units): median 0.121, q90 0.154 | count-mean error (sd units): median 0.158, q90 0.428
+   single-chain RMSE / ref RMSE: mean 1.020 (0.002), max 1.066 | / BART-200 single: mean 0.932 (0.004), max 1.015 | lpd - BART lpd mean 0.017 (0.001)
+per data set, mean (MCSE):
+       M_range rmse_range_rel     cor_M_rmse         fsd_ts       fsd_bart 
+ 6.642 (0.650)  0.057 (0.007) -0.347 (0.123)  0.245 (0.004)  0.359 (0.005) 
+     var_share       size_net       mc_fixed  rmse_range_in        mix_err 
+ 0.004 (0.000)  0.071 (0.009)  0.270 (0.004)  0.050 (0.004)  0.105 (0.004) 
+      ess_M_1x       ess_f_1x      rhat_M_1x     rhat_M_20x   rhat_lpt_20x 
+38.751 (5.747) 68.672 (2.257)  1.110 (0.010)  1.016 (0.002)  1.005 (0.001) 
+     rhat_f_1x      bart_rmse        ts_rmse       ref_rmse    bart_pooled 
+ 1.050 (0.001)  0.541 (0.005)  0.511 (0.005)  0.494 (0.006)  0.500 (0.005) 
+   ts_pooled1x 
+ 0.490 (0.006) 
+range of chain-mean counts at 1x (trees): median 7.502 max 11.65 
+RMSE(k) of 3-seed-averaged fixed fits / reference RMSE (mean over data sets; seed sd / ref):
+      k   rel  mcse seedsd
+1     1 4.467 0.057  0.147
+2     2 2.830 0.052  0.318
+3     3 2.121 0.044  0.231
+5     5 1.579 0.024  0.161
+7     7 1.361 0.020  0.137
+10   10 1.264 0.014  0.092
+15   15 1.175 0.013  0.070
+20   20 1.158 0.007  0.058
+30   30 1.108 0.010  0.030
+50   50 1.037 0.006  0.026
+75   75 1.006 0.003  0.024
+100 100 0.996 0.004  0.022
+150 150 1.005 0.005  0.019
+200 200 1.026 0.006  0.016
+bracket k_lo-k_hi: 50-100, 50-150 
+running estimates at 1x (mean over chains and data sets): s, rmse/ref, f err, count err
+        s rmse_rel f_err M_err
+50     50    1.176 0.398 0.718
+100   100    1.129 0.350 0.669
+200   200    1.090 0.298 0.602
+400   400    1.061 0.244 0.567
+600   600    1.049 0.227 0.512
+800   800    1.041 0.208 0.453
+1000 1000    1.035 0.193 0.445
+wall s per chain: TS 1x 4.1 14.4 
+
+===== piecewise ( 20 data sets ) =====
+reference count (20x pooled), mean over data sets:
+   mean      sd     q05     q50     q95 P_empty 
+   4.17    1.15    3.00    4.00    6.40    0.00 
+[x1 single chains, n = 80] |mean count - ref| trees: median 0.08, q90 0.47, max 1.53 | |q95 - ref q95| trees median 0.0, max 2.0
+   f error vs ref (sd units): median 0.120, q90 0.248 | count-mean error (sd units): median 0.080, q90 0.376
+   single-chain RMSE / ref RMSE: mean 1.019 (0.010), max 1.640 | / BART-200 single: mean 0.558 (0.010), max 0.832 | lpd - BART lpd mean 0.038 (0.001)
+[x5 single chains, n = 80] |mean count - ref| trees: median 0.06, q90 0.23, max 0.57 | |q95 - ref q95| trees median 0.0, max 1.0
+   f error vs ref (sd units): median 0.109, q90 0.249 | count-mean error (sd units): median 0.058, q90 0.172
+   single-chain RMSE / ref RMSE: mean 1.014 (0.007), max 1.241 | / BART-200 single: mean 0.556 (0.011), max 0.791 | lpd - BART lpd mean 0.038 (0.001)
+per data set, mean (MCSE):
+           M_range     rmse_range_rel         cor_M_rmse             fsd_ts 
+     0.632 (0.122)      0.113 (0.034)      0.013 (0.187)      0.138 (0.020) 
+          fsd_bart          var_share           size_net           mc_fixed 
+     0.507 (0.022)      0.007 (0.001)      0.100 (0.017)      0.226 (0.021) 
+     rmse_range_in            mix_err           ess_M_1x           ess_f_1x 
+     0.083 (0.019)      0.104 (0.010)  623.848 (169.835) 1635.716 (283.341) 
+         rhat_M_1x         rhat_M_20x       rhat_lpt_20x          rhat_f_1x 
+     1.068 (0.019)      1.016 (0.007)      1.220 (0.037)      1.017 (0.005) 
+         bart_rmse            ts_rmse           ref_rmse        bart_pooled 
+     0.244 (0.003)      0.136 (0.005)      0.134 (0.005)      0.241 (0.003) 
+       ts_pooled1x 
+     0.133 (0.005) 
+range of chain-mean counts at 1x (trees): median 0.381 max 1.677 
+RMSE(k) of 3-seed-averaged fixed fits / reference RMSE (mean over data sets; seed sd / ref):
+      k   rel  mcse seedsd
+1     1 1.389 0.055  0.275
+2     2 1.048 0.019  0.171
+3     3 1.013 0.022  0.144
+5     5 0.988 0.012  0.059
+7     7 1.023 0.007  0.035
+10   10 1.038 0.009  0.036
+15   15 1.068 0.013  0.024
+20   20 1.115 0.017  0.037
+30   30 1.185 0.025  0.025
+50   50 1.324 0.035  0.023
+75   75 1.465 0.046  0.021
+100 100 1.575 0.055  0.017
+150 150 1.736 0.067  0.016
+200 200 1.843 0.076  0.010
+bracket k_lo-k_hi: 3-7, 3-5, 3-10, 2-7 
+running estimates at 1x (mean over chains and data sets): s, rmse/ref, f err, count err
+        s rmse_rel f_err M_err
+50     50    1.044 0.175 0.255
+100   100    1.035 0.138 0.182
+200   200    1.026 0.130 0.147
+400   400    1.022 0.119 0.089
+600   600    1.019 0.116 0.091
+800   800    1.019 0.115 0.085
+1000 1000    1.019 0.120 0.080
+wall s per chain: TS 1x 1.9 15.4 
+
+===== additive ( 20 data sets ) =====
+reference count (20x pooled), mean over data sets:
+   mean      sd     q05     q50     q95 P_empty 
+  20.32    4.21   14.35   19.70   27.90    0.00 
+[x1 single chains, n = 80] |mean count - ref| trees: median 0.34, q90 0.84, max 1.27 | |q95 - ref q95| trees median 1.0, max 3.0
+   f error vs ref (sd units): median 0.055, q90 0.087 | count-mean error (sd units): median 0.085, q90 0.200
+   single-chain RMSE / ref RMSE: mean 1.010 (0.002), max 1.069 | / BART-200 single: mean 0.776 (0.005), max 0.871 | lpd - BART lpd mean 0.019 (0.001)
+[x5 single chains, n = 80] |mean count - ref| trees: median 0.19, q90 0.43, max 1.00 | |q95 - ref q95| trees median 0.0, max 1.0
+   f error vs ref (sd units): median 0.034, q90 0.046 | count-mean error (sd units): median 0.045, q90 0.107
+   single-chain RMSE / ref RMSE: mean 1.003 (0.001), max 1.042 | / BART-200 single: mean 0.771 (0.004), max 0.860 | lpd - BART lpd mean 0.019 (0.001)
+per data set, mean (MCSE):
+         M_range   rmse_range_rel       cor_M_rmse           fsd_ts 
+   1.050 (0.123)    0.034 (0.004)   -0.028 (0.138)    0.074 (0.003) 
+        fsd_bart        var_share         size_net         mc_fixed 
+   0.156 (0.004)    0.005 (0.000)    0.116 (0.005)    0.102 (0.005) 
+   rmse_range_in          mix_err         ess_M_1x         ess_f_1x 
+   0.100 (0.012)    0.030 (0.002) 303.259 (24.050) 900.493 (50.245) 
+       rhat_M_1x       rhat_M_20x     rhat_lpt_20x        rhat_f_1x 
+   1.016 (0.003)    1.001 (0.000)    1.002 (0.001)    1.005 (0.000) 
+       bart_rmse          ts_rmse         ref_rmse      bart_pooled 
+   0.219 (0.003)    0.170 (0.003)    0.169 (0.003)    0.217 (0.003) 
+     ts_pooled1x 
+   0.169 (0.003) 
+range of chain-mean counts at 1x (trees): median 0.927 max 2.535 
+RMSE(k) of 3-seed-averaged fixed fits / reference RMSE (mean over data sets; seed sd / ref):
+      k   rel  mcse seedsd
+1     1 1.812 0.035  0.115
+2     2 1.357 0.028  0.113
+3     3 1.273 0.027  0.091
+5     5 1.188 0.024  0.068
+7     7 1.135 0.019  0.031
+10   10 1.083 0.011  0.030
+15   15 1.022 0.006  0.016
+20   20 1.000 0.004  0.019
+30   30 0.989 0.007  0.017
+50   50 1.019 0.010  0.012
+75   75 1.076 0.011  0.010
+100 100 1.137 0.012  0.011
+150 150 1.226 0.012  0.009
+200 200 1.296 0.015  0.012
+bracket k_lo-k_hi: 10-30, 15-30, 15-50 
+running estimates at 1x (mean over chains and data sets): s, rmse/ref, f err, count err
+        s rmse_rel f_err M_err
+50     50    1.073 0.174 0.292
+100   100    1.047 0.140 0.259
+200   200    1.026 0.105 0.192
+400   400    1.014 0.078 0.126
+600   600    1.013 0.065 0.104
+800   800    1.011 0.059 0.096
+1000 1000    1.010 0.055 0.085
+wall s per chain: TS 1x 2.5 14 
+

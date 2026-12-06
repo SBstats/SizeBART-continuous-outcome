@@ -1,0 +1,43 @@
+Count-mixing study   2026-12-06 10:36:57  | protocol meff-v1-2026-11-03 | files 60 
+code versions: meff-v1-7dd4d5e7d5fa-tsbart0.6.0 
+
+PURPOSE 1 - mixing (medians over data sets; 4 dispersed chains x 1000 draws):
+  rhat_* rank-normalized split-Rhat; ess_* from the stored draws; sweeps_per_ess_M from the unthinned post-burn-in count trace;
+  M_chain_range = max - min of the chain means of M; TV_chain_pooled = mean TV distance of a chain's count pmf from the pooled pmf
+    signal length n_data_sets rhat_M ess_bulk_M ess_tail_M sweeps_per_ess_M M_chain_range TV_chain_pooled rhat_f_median rhat_f_q90 ess_bulk_f_median rhat_sigma rhat_leaves_per_tree rhat_leaves M_mean frac_rhat_M_gt_1.01 frac_rhat_M_gt_1.05
+  friedman     x1          20   1.11       26.2        142            773.6         7.502          0.1396          1.05       1.12              68.7       1.04                 1.02        1.13  77.52                1.00                0.90
+  friedman     x5          20   1.04      146.0        500            703.3         3.933          0.0998          1.02       1.06             229.9       1.01                 1.01        1.04  74.97                1.00                0.20
+  friedman    x20          20   1.01      347.8       1487           1172.0         2.755          0.0839          1.01       1.02             660.3       1.01                 1.00        1.02  74.00                0.75                0.00
+ piecewise     x1          20   1.02      261.2        512            118.5         0.381          0.0579          1.01       1.03            1914.1       1.00                 1.08        1.11   3.96                0.55                0.40
+ piecewise     x5          20   1.00     1355.1       1685             94.7         0.236          0.0387          1.01       1.02            2745.3       1.00                 1.11        1.05   3.90                0.40                0.05
+ piecewise    x20          20   1.00     2220.4       3436            308.9         0.220          0.0418          1.01       1.04            1646.3       1.00                 1.20        1.11   3.93                0.25                0.05
+  additive     x1          20   1.01      319.7        743             63.5         0.927          0.0613          1.00       1.01             951.5       1.00                 1.01        1.01  19.76                0.75                0.05
+  additive     x5          20   1.00     1066.2       2108             86.6         0.596          0.0526          1.00       1.00            2391.8       1.00                 1.00        1.00  19.92                0.15                0.00
+  additive    x20          20   1.00     2629.3       3291             91.8         0.389          0.0488          1.00       1.00            3406.4       1.00                 1.00        1.00  19.87                0.00                0.00
+ frac_rhat_f_gt_1.05
+                0.50
+                0.00
+                0.00
+                0.10
+                0.05
+                0.05
+                0.00
+                0.00
+                0.00
+
+PURPOSE 2 - predictions (medians over data sets; single chains at the standard length 1x unless stated):
+  *_err_single: |single-chain estimate - reference| / reference posterior sd (f: median over test points; M: of the mean and the 95% quantile);
+  reference = 4 pooled chains at 20x. f_chain_sd_*: sd across 4 chains / seeds of E[f(x)] over reference sd (median over x).
+  var_share: share of the posterior variance of f(x) explained by count deciles (20x pooled draws).
+  size_sd_net: sd of E[f(x) | M = k] over the grid sizes bracketing the reference central 90% of M, net of the Monte Carlo error
+  of the fits (3 seeds), over the reference sd; mc_sd_fixed: Monte Carlo sd of a single fixed-size fit, same units.
+  rmse_range_in_rel: range of RMSE(k) of the 3-seed-averaged fits over those sizes / reference RMSE.
+  mixture_err_ref: E[f|Y] rebuilt from the fixed-size fits with the reference count weights vs the reference mean (sd units).
+    signal n_data_sets f_err_single M_err_single Mq95_err_single TV_ref_single rmse_ts_single rmse_ts_pooled rmse_ts_ref rmse_bart_single rmse_bart_pooled rmse_chain_range_rel lpd_ts_single lpd_bart_single f_chain_sd_ts f_chain_sd_bart rhat_f_bart
+  friedman          20       0.1898       0.4757           0.534        0.2146          0.512          0.494       0.497            0.542            0.500               0.0526         -1.54           -1.55        0.2440           0.363        1.08
+ piecewise          20       0.1293       0.0829           0.000        0.0467          0.137          0.135       0.138            0.244            0.241               0.0361         -1.08           -1.12        0.1219           0.464        1.01
+  additive          20       0.0561       0.1017           0.212        0.0814          0.173          0.173       0.171            0.220            0.218               0.0215         -1.10           -1.12        0.0677           0.152        1.01
+ var_share var_share_q90 size_sd_net size_sd_net_q90 mc_sd_fixed k_lo k_hi rmse_range_in_rel mixture_err_ref frac_ts_single_better_than_bart_single
+   0.00361       0.00906      0.0709           0.284      0.2681   50  100            0.0499          0.1027                                      1
+   0.00373       0.02362      0.1003           0.322      0.2142    3    7            0.0579          0.0954                                      1
+   0.00532       0.01989      0.1164           0.280      0.0977   10   30            0.1007          0.0286                                      1

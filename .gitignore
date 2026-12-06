@@ -1,0 +1,25 @@
+# results and run artefacts (not versioned)
+simulations/output/
+simulations/logs/
+simulations/tmp/
+meff-study/output/
+meff-study/logs/
+meff-study/Rlib/
+application/results/
+application/logs/
+validation/output/
+*.Rcheck/
+*.o
+*.so
+*.dll
+.DS_Store
+.Rhistory
+.RData
+Rlib_SizeBART/
+simulations/08-infinite-bart/ibart_src/
+# the multiple myeloma data and anything derived from them are never versioned
+application/data/
+application/logs/
+*_derived/
+analysis_data_b2m*
+synthetic_*

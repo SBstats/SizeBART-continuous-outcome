@@ -1,0 +1,47 @@
+Package: SizeBART
+Title: Bayesian Additive Regression Trees with Adaptive Ensemble Size
+Version: 0.0.0
+Authors@R: c(
+    person("Saurabh", "Bhandari", email = "sbhandari52@uchicago.edu",
+           role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0000-0000-0000")),
+    person("Brian", "Chiu", role = "aut"),
+    person("Yuan", "Ji", role = "aut"))
+Description: Implements SizeBART, a Bayesian additive regression tree model
+    with data-adaptive ensemble size. Each tree is augmented with a binary
+    inclusion indicator under a Beta-Bernoulli spike-and-slab prior, allowing
+    the data to determine the effective number of active trees rather than
+    fixing the ensemble size a priori. Posterior inference uses a compiled
+    collapsed birth-death backfitting sampler (reversible-jump births and
+    deaths of trees, in-scan partner-stump moves, partner-collapsed and
+    graft-ungraft moves, absorb-extract moves, grow/prune/change
+    backfitting with exact conditional cut-point redraws at leaf-parent and
+    internal nodes, and a fixed-count warm-up in the burn-in) and returns the
+    Rao-Blackwellised probability function of the number of active trees,
+    for the range-based tree prior truncated to trees whose
+    leaves hold at least n.min observations, as fitted by BART software.
+    See Bhandari, Chiu, and Ji (2026) for details.
+License: GPL-3
+URL: https://github.com/SBstats/SizeBART-project
+BugReports: https://github.com/SBstats/SizeBART-project/issues
+Depends: R (>= 4.1.0)
+Imports:
+    Rcpp (>= 1.0.0),
+    stats,
+    graphics,
+    methods
+LinkingTo:
+    Rcpp
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown,
+    ggplot2,
+    BART,
+    dbarts,
+    coda
+Encoding: UTF-8
+LazyData: true
+RoxygenNote: 7.3.1
+VignetteBuilder: knitr
+Config/testthat/edition: 3

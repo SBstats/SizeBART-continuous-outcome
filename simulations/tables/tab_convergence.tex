@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Convergence check (20 data sets per signal, four chains with dispersed starts; length as a multiple of the standard schedule, 1000 draws per chain). For $f(\mathbf x)$: rank-normalized split-$\widehat R$ (median and 90th percentile over test points), bulk effective sample size of the 4000 pooled draws (median), and the largest deviation of a chain mean from the pooled mean in pooled posterior standard deviations (median). Count: $\widehat R$ and bulk effective sample size of $M_{\mathrm{eff}}$ from the unthinned traces, and the posterior probability of the empty ensemble.}
+\label{Tab:Convergence}
+\small
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llccccccc}
+\toprule
+Signal & Length & $\widehat R$ median & $\widehat R$ 90\% & Bulk ESS & Chain deviation & $\widehat R$, count & Bulk ESS, count & P(empty) \\
+\midrule
+Friedman & 1 & 1.05 & 1.13 & 64.2 & 0.32 & 1.10 & 45.8 & 0.00 \\
+Friedman & 5 & 1.02 & 1.05 & 248.8 & 0.19 & 1.03 & 153.2 & 0.00 \\
+Friedman & 20 & 1.01 & 1.02 & 653.4 & 0.12 & 1.02 & 448.9 & 0.00 \\
+Null & 1 & 1.00 & 1.00 & 3846.5 & 0.04 & 1.01 & 659.5 & 0.92 \\
+Null & 5 & 1.00 & 1.00 & 3888.5 & 0.04 & 1.00 & 3139.5 & 0.91 \\
+Null & 20 & 1.00 & 1.00 & 3931.2 & 0.04 & 1.00 & 12625.1 & 0.92 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}

@@ -1,0 +1,12 @@
+tsbart 0.6.0 test suite, NOT_CRAN=true (2026-11-03)
+end_to_end: ...........................
+internal-redraw:  ok
+modes: .............................
+optional-kernels: ...............................................
+primitives:  ok
+ratios:  ok
+redraw:  ok
+sampler:  ok
+scan:  ok
+══ DONE ════════════════════════════════════════════════════════════════════════
+TOTAL 3982 expectations; 0 failures; 0 errors

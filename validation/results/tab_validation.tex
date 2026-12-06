@@ -1,0 +1,17 @@
+\begin{tabular}{llrrccc}
+\toprule
+Configuration & Count moves & Draws & Checks & $\max|z|$, count & $\max|z|$, $f$ and $\sigma^2$ & TV, count \\
+\midrule
+Complete default sampler & all & 150,000 & 8 & 2.32 & 2.22 & 0.004 \\
+Birth--death only & BD & 150,000 & 8 & 0.90 & 0.98 & 0.002 \\
+Birth--death and in-scan stump & BD, S & 150,000 & 8 & 0.38 & 1.20 & 0.001 \\
+Birth--death, in-scan stump, plain partner & BD, S, P & 150,000 & 8 & 1.23 & 0.93 & 0.002 \\
+Graft--ungraft only ($M\ge1$) & GU & 150,000 & 7 & 1.53 & 1.55 & 0.008 \\
+In-scan stump only ($M\ge1$) & S & 150,000 & 7 & 2.18 & 1.51 & 0.018 \\
+Default without warm-up and internal redraw & all & 150,000 & 8 & 1.23 & 0.75 & 0.002 \\
+Cut-point redraw, no change move & all & 150,000 & 8 & 0.92 & 1.37 & 0.002 \\
+Model without the intercept & all & 150,000 & 8 & 1.53 & 0.67 & 0.003 \\
+Fixed size, $m=2$ & none & 100,000 & 5 & -- & 1.37 & 0.000 \\
+Geweke test (prior of $M_{\mathrm{eff}}$, $\sigma^2$, $f$, $\mu_0$) & all &  12,000 & 11 & 1.45 & 2.34 & 0.010 \\
+\bottomrule
+\end{tabular}
